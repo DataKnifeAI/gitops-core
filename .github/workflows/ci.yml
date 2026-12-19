@@ -1,0 +1,27 @@
+name: Lint
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  yaml:
+    uses: DataKnifeAI/sunobe/.github/workflows/yaml.yml@main
+    with:
+      paths: >-
+        .github/workflows/*.yml
+        *.yaml
+        cert-manager/base/*.yaml
+        cert-manager/overlays/nprd-apps/*.yaml
+        cert-manager/overlays/poc-apps/*.yaml
+        cert-manager/overlays/prd-apps/*.yaml
+        cert-manager/overlays/rancher-manager/*.yaml
+        cnpg-barman-cloud/*.yaml
+        cnpg-barman-cloud/overlays/nprd-apps/*.yaml
+        cnpg-barman-cloud/overlays/prd-apps/*.yaml

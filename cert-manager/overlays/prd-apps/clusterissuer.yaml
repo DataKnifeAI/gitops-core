@@ -19,46 +19,46 @@ spec:
     privateKeySecretRef:
       name: letsencrypt-dns01-key
     solvers:
-    # dataknife.net zone (e.g. *.dataknife.net, apex, subdomains)
-    - dns01:
-        # OPTION 1 (Recommended): Delegate DNS to Cloudflare
-        # Keep domains at Namecheap, but use Cloudflare nameservers
-        # This gives you easy cert-manager integration with Cloudflare API
-        cloudflare:
-          apiTokenSecretRef:
-            name: cloudflare-api-token
-            key: api-token
-        
-        # OPTION 2: Namecheap Webhook (if webhook is deployed)
-        # Namecheap doesn't have native cert-manager support
-        # Requires deploying a custom webhook provider
-        # webhook:
-        #   groupName: acme.webhook.namecheap.io
-        #   solverName: namecheap
-        #   config:
-        #     credentialsSecretRef:
-        #       name: namecheap-credentials
-        #       key: apiKey
-        #     usernameSecretRef:
-        #       name: namecheap-credentials
-        #       key: apiUser
-        
-        # OPTION 3: Other providers (if you switch DNS)
-        # route53:
-        #   region: us-east-1
-        #   accessKeyID: YOUR_ACCESS_KEY_ID
-        #   secretAccessKeySecretRef:
-        #     name: route53-credentials
-        #     key: secret-access-key
-      selector:
-        dnsZones:
-        - dataknife.net
-    # dataknife.ai zone (e.g. hc.dataknife.ai, *.dataknife.ai)
-    - dns01:
-        cloudflare:
-          apiTokenSecretRef:
-            name: cloudflare-api-token
-            key: api-token
-      selector:
-        dnsZones:
-        - dataknife.ai
+      # dataknife.net zone (e.g. *.dataknife.net, apex, subdomains)
+      - dns01:
+          # OPTION 1 (Recommended): Delegate DNS to Cloudflare
+          # Keep domains at Namecheap, but use Cloudflare nameservers
+          # This gives you easy cert-manager integration with Cloudflare API
+          cloudflare:
+            apiTokenSecretRef:
+              name: cloudflare-api-token
+              key: api-token
+
+          # OPTION 2: Namecheap Webhook (if webhook is deployed)
+          # Namecheap doesn't have native cert-manager support
+          # Requires deploying a custom webhook provider
+          # webhook:
+          #   groupName: acme.webhook.namecheap.io
+          #   solverName: namecheap
+          #   config:
+          #     credentialsSecretRef:
+          #       name: namecheap-credentials
+          #       key: apiKey
+          #     usernameSecretRef:
+          #       name: namecheap-credentials
+          #       key: apiUser
+
+          # OPTION 3: Other providers (if you switch DNS)
+          # route53:
+          #   region: us-east-1
+          #   accessKeyID: YOUR_ACCESS_KEY_ID
+          #   secretAccessKeySecretRef:
+          #     name: route53-credentials
+          #     key: secret-access-key
+        selector:
+          dnsZones:
+            - dataknife.net
+      # dataknife.ai zone (e.g. hc.dataknife.ai, *.dataknife.ai)
+      - dns01:
+          cloudflare:
+            apiTokenSecretRef:
+              name: cloudflare-api-token
+              key: api-token
+        selector:
+          dnsZones:
+            - dataknife.ai
