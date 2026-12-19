@@ -31,34 +31,34 @@ spec:
     privateKeySecretRef:
       name: letsencrypt-dns01-key
     solvers:
-    # Solver for *.dataknife.net and any hostname in the dataknife.net zone (e.g. rancher.dataknife.net).
-    # Use dnsZones (not dnsNames with "*.dataknife.net") so cert-manager matches subdomains correctly for solver selection.
-    - dns01:
-        # DNS provider - configure in overlay for cluster-specific providers
-        # Example: cloudflare
-        # Uncomment and configure based on your DNS provider:
-        # cloudflare:
-        #   apiTokenSecretRef:
-        #     name: cloudflare-api-token
-        #     key: api-token
-        # route53:
-        #   accessKeyID: <your-access-key-id>
-        #   secretAccessKeySecretRef:
-        #     name: route53-secret
-        #     key: secret-access-key
-        #   region: us-east-1
-      selector:
-        dnsZones:
-        - dataknife.net
-    # Solver for *.dataknife.ai and apex in the dataknife.ai zone
-    - dns01:
-        # Same DNS provider configuration as above
-      selector:
-        dnsZones:
-        - dataknife.ai
-    # Fallback solver for any other domains (optional)
-    # - dns01:
-    #     cloudflare:
-    #       apiTokenSecretRef:
-    #         name: cloudflare-api-token
-    #         key: api-token
+      # Solver for *.dataknife.net and any hostname in the dataknife.net zone (e.g. rancher.dataknife.net).
+      # Use dnsZones (not dnsNames with "*.dataknife.net") so cert-manager matches subdomains correctly for solver selection.
+      - dns01:
+          # DNS provider - configure in overlay for cluster-specific providers
+          # Example: cloudflare
+          # Uncomment and configure based on your DNS provider:
+          # cloudflare:
+          #   apiTokenSecretRef:
+          #     name: cloudflare-api-token
+          #     key: api-token
+          # route53:
+          #   accessKeyID: <your-access-key-id>
+          #   secretAccessKeySecretRef:
+          #     name: route53-secret
+          #     key: secret-access-key
+          #   region: us-east-1
+        selector:
+          dnsZones:
+            - dataknife.net
+      # Solver for *.dataknife.ai and apex in the dataknife.ai zone
+      - dns01:
+          # Same DNS provider configuration as above
+        selector:
+          dnsZones:
+            - dataknife.ai
+      # Fallback solver for any other domains (optional)
+      # - dns01:
+      #     cloudflare:
+      #       apiTokenSecretRef:
+      #         name: cloudflare-api-token
+      #         key: api-token
